@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JFRIO | Manutenção, Instalação e Higienização de Ar Condicionado</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter e Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        jf: {
+                            navy: '#071526',
+                            deep: '#0B2239',
+                            blue: '#1E40AF',
+                            cyan: '#06B6D4',
+                            ice: '#E0F2FE',
+                            slate: '#334155',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-cyan-500 selection:text-white overflow-x-hidden">
+
+    <!-- ================= NAVBAR / CABEÇALHO ================= -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            
+            <!-- Logotipo Oficial JFRIO (Recriado fielmente em SVG com base na imagem) -->
+            <a href="#" class="flex items-center space-x-3 group focus:outline-none">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-slate-100 to-slate-200 border border-slate-300 flex items-center justify-center shadow-inner group-hover:border-cyan-500 transition-colors">
+                    <!-- Ícone Evaporadora JF + Fluxo de Ar -->
+                    <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Unidade Split -->
+                        <rect x="8" y="10" width="48" height="18" rx="4" fill="#1E293B"/>
+                        <line x1="12" y1="14" x2="22" y2="14" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                        <text x="32" y="23" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="900" font-size="11" letter-spacing="1">JF</text>
+                        <!-- Ondas de Ar Frio -->
+                        <path d="M22 32V44C22 47.5 18 49 15 47" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M29 32V48C29 51.5 25 53 22 51" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M35 32V48C35 51.5 39 53 42 51" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M42 32V44C42 47.5 46 49 49 47" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-black text-2xl tracking-tight text-slate-900 leading-none">
+                        JFRIO
+                    </span>
+                    <span class="text-[10px] font-semibold tracking-[0.2em] text-cyan-600 uppercase mt-0.5">
+                        Ar Condicionado
+                    </span>
+                </div>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold text-slate-600">
+                <a href="#servicos" class="hover:text-cyan-600 transition-colors">Serviços</a>
+                <a href="#diferenciais" class="hover:text-cyan-600 transition-colors">Por que a JFRIO?</a>
+                <a href="#orcamento" class="hover:text-cyan-600 transition-colors">Solicitar Orçamento</a>
+                <a href="#faq" class="hover:text-cyan-600 transition-colors">Dúvidas</a>
+            </nav>
+
+            <!-- Botão CTA + Menu Mobile -->
+            <div class="flex items-center space-x-3">
+                <a href="#orcamento" class="hidden sm:inline-flex items-center gap-2 bg-jf-navy hover:bg-cyan-600 text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-md transition-all">
+                    <i class="fas fa-snowflake text-cyan-400"></i> Agendar Visita
+                </a>
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Abrir Menu">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-3 shadow-lg">
+            <a href="#servicos" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-slate-700 py-1.5">Nossos Serviços</a>
+            <a href="#diferenciais" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-slate-700 py-1.5">Diferenciais JFRIO</a>
+            <a href="#orcamento" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-slate-700 py-1.5">Orçamento Rápido</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block text-sm font-semibold text-slate-700 py-1.5">Dúvidas Frequentes</a>
+            <a href="https://wa.me/5562999246647" target="_blank" class="flex items-center justify-center gap-2 w-full bg-emerald-600 text-white font-bold text-xs py-3 rounded-xl">
+                <i class="fab fa-whatsapp text-base"></i> Chamar no WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= HERO / BANNER PRINCIPAL ================= -->
+    <section class="relative bg-gradient-to-br from-jf-navy via-jf-deep to-slate-900 text-white overflow-hidden">
+        <!-- Efeitos de luz azul/ciano inspirados na foto -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+            
+            <!-- Texto Principal -->
+            <div class="lg:col-span-7 text-center lg:text-left">
+                <div class="inline-flex items-center space-x-2 bg-white/10 border border-white/15 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs font-semibold text-cyan-300 mb-5">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <span>Atendimento Residencial & Comercial</span>
+                </div>
+
+                <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight">
+                    Climatização perfeita e ar puro com a <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-400">JFRIO</span>.
+                </h1>
+
+                <p class="mt-4 text-sm sm:text-base text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Especialistas em instalação, manutenção preventiva, higienização profunda e recarga de gás. Técnico certificado, garantia no serviço e atendimento ágil.
+                </p>
+
+                <!-- Botões de Ação -->
+                <div class="mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                    <a href="#orcamento" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-jf-navy font-extrabold text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-cyan-500/25 transition-all">
+                        <i class="fas fa-calendar-check"></i> Solicitar Orçamento Grátis
+                    </a>
+                    <button onclick="openWhatsAppDirect()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-all">
+                        <i class="fab fa-whatsapp text-emerald-400 text-lg"></i> Falar com Técnico
+                    </button>
+                </div>
+
+                <!-- Selos Rápidos -->
+                <div class="mt-8 pt-6 border-t border-white/10 grid grid-cols-3 gap-4 text-center lg:text-left">
+                    <div>
+                        <p class="font-display font-extrabold text-xl sm:text-2xl text-cyan-400">+1.200</p>
+                        <p class="text-[11px] text-slate-400">Aparelhos Atendidos</p>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-xl sm:text-2xl text-cyan-400">100%</p>
+                        <p class="text-[11px] text-slate-400">Garantia no Serviço</p>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-xl sm:text-2xl text-cyan-400">24h</p>
+                        <p class="text-[11px] text-slate-400">Suporte Emergencial</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Visual Direito (Inspirado no emblema circular da JFRIO) -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-sm bg-gradient-to-b from-white/10 to-white/5 border border-white/15 rounded-3xl p-6 backdrop-blur-md shadow-2xl">
+                    <div class="flex flex-col items-center text-center">
+                        <!-- Emblema Circular JFRIO -->
+                        <div class="w-32 h-32 rounded-full bg-white shadow-xl flex flex-col items-center justify-center border-4 border-cyan-400/50 mb-4">
+                            <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="8" y="10" width="48" height="18" rx="4" fill="#1E293B"/>
+                                <line x1="12" y1="14" x2="22" y2="14" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                                <text x="32" y="23" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="900" font-size="11" letter-spacing="1">JF</text>
+                                <path d="M22 32V44C22 47.5 18 49 15 47" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M29 32V48C29 51.5 25 53 22 51" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M35 32V48C35 51.5 39 53 42 51" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M42 32V44C42 47.5 46 49 49 47" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="font-display font-black text-xs text-slate-900 tracking-wider -mt-1">JFRIOS</span>
+                        </div>
+
+                        <h2 class="font-display font-bold text-lg text-white">Seu ar não está gelando?</h2>
+                        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                            Evite aumento na conta de energia e problemas respiratórios. Agende uma avaliação técnica hoje mesmo.
+                        </p>
+
+                        <div class="w-full mt-5 space-y-2.5 text-left">
+                            <div class="flex items-center justify-between bg-jf-navy/70 px-3.5 py-2.5 rounded-xl border border-white/10 text-xs">
+                                <span class="flex items-center gap-2 text-slate-200"><i class="fas fa-check-circle text-cyan-400"></i> Higienização Completa</span>
+                                <span class="font-bold text-cyan-300">A partir de R$ 120</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-jf-navy/70 px-3.5 py-2.5 rounded-xl border border-white/10 text-xs">
+                                <span class="flex items-center gap-2 text-slate-200"><i class="fas fa-check-circle text-cyan-400"></i> Carga de Gás Refrigerante</span>
+                                <span class="font-bold text-cyan-300">Sob Consulta</span>
+                            </div>
+                            <div class="flex items-center justify-between bg-jf-navy/70 px-3.5 py-2.5 rounded-xl border border-white/10 text-xs">
+                                <span class="flex items-center gap-2 text-slate-200"><i class="fas fa-check-circle text-cyan-400"></i> Instalação Split / Inverter</span>
+                                <span class="font-bold text-cyan-300">Com Garantia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= SEÇÃO DE SERVIÇOS ================= -->
+    <section id="servicos" class="py-16 px-4 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-cyan-600">Soluções Completas</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900 mt-1">
+                Nossos Serviços Especializados
+            </h2>
+            <p class="text-sm text-slate-600 mt-3">
+                Trabalhamos com todas as marcas (LG, Samsung, Daikin, Gree, Midea, Consul, Electrolux) nos modelos Split, Inverter, Cassete e Janela.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Serviço 1 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-cyan-400 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 group-hover:bg-cyan-600 group-hover:text-white flex items-center justify-center text-xl transition-colors mb-5">
+                        <i class="fas fa-spray-can-sparkles"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Limpeza e Higienização</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        Remoção total de fungos, ácaros e bactérias com produtos bactericidas aprovados pela ANVISA. Elimina mau cheiro e melhora a qualidade do ar.
+                    </p>
+                </div>
+                <button onclick="selectService('Limpeza e Higienização')" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-cyan-600 hover:text-jf-navy transition-colors">
+                    Solicitar este serviço <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Serviço 2 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-cyan-400 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center text-xl transition-colors mb-5">
+                        <i class="fas fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Instalação & Remoção</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        Instalação nova com tubulação de cobre e vácuo no sistema, ou remoção segura com recolhimento total do gás para mudança de endereço.
+                    </p>
+                </div>
+                <div class="mt-5 flex items-center gap-4">
+                    <button onclick="selectService('Instalação de Ar Condicionado')" class="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-600 hover:text-jf-navy transition-colors">
+                        Agendar Instalação <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button onclick="selectService('Remoção / Desinstalação')" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-jf-navy transition-colors">
+                        Remoção <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Serviço 3 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-cyan-400 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center text-xl transition-colors mb-5">
+                        <i class="fas fa-temperature-arrow-down"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Recarga de Gás Refrigerante</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        Identificação de microvazamentos, reparo na linha frigorígena e recarga precisa com gases ecológicos R-410A, R-32 e R-22.
+                    </p>
+                </div>
+                <button onclick="selectService('Recarga de Gás Refrigerante')" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-cyan-600 hover:text-jf-navy transition-colors">
+                    Solicitar este serviço <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Serviço 4 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-cyan-400 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center text-xl transition-colors mb-5">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Manutenção Corretiva & Placas</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        Diagnóstico eletrônico avançado para códigos de erro, troca de capacitores, sensores de temperatura, turbinas e placas Inverter.
+                    </p>
+                </div>
+                <button onclick="selectService('Manutenção Corretiva')" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-cyan-600 hover:text-jf-navy transition-colors">
+                    Solicitar este serviço <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Serviço 5 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-cyan-400 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 group-hover:bg-teal-600 group-hover:text-white flex items-center justify-center text-xl transition-colors mb-5">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Contratos PMOC Empresas</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        Plano de Manutenção, Operação e Controle para escritórios, clínicas e comércios, garantindo conformidade legal e economia de energia.
+                    </p>
+                </div>
+                <button onclick="selectService('Contrato PMOC Empresarial')" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-cyan-600 hover:text-jf-navy transition-colors">
+                    Solicitar este serviço <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Serviço 6 -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-cyan-400 transition-all group flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 group-hover:bg-cyan-600 group-hover:text-white flex items-center justify-center text-xl transition-colors mb-5">
+                        <i class="fas fa-droplet-slash"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Correção de Vazamento de Água</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        Desobstrução de drenos, nivelamento da unidade evaporadora e isolamento térmico para acabar com pingos dentro do ambiente.
+                    </p>
+                </div>
+                <button onclick="selectService('Correção de Vazamento de Água')" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-cyan-600 hover:text-jf-navy transition-colors">
+                    Solicitar este serviço <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= DIFERENCIAIS ================= -->
+    <section id="diferenciais" class="bg-jf-navy text-white py-16 px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-cyan-400">Compromisso JFRIO</span>
+                <h2 class="font-display font-black text-3xl sm:text-4xl mt-2 leading-tight">
+                    Por que escolher a JFRIO para cuidar do seu aparelho?
+                </h2>
+                <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+                    Sabemos que um serviço mal executado pode reduzir a vida útil do compressor e aumentar sua conta de luz em até 40%. Na JFRIO, trabalhamos com transparência e ferramentas de precisão.
+                </p>
+                <div class="mt-6 p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-xl flex-shrink-0">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">Garantia Estendida JFRIO</h4>
+                        <p class="text-xs text-slate-400 mt-0.5">Todos os serviços acompanham nota e garantia formal de 90 dias.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-jf-deep/80 border border-white/10 p-5 rounded-2xl">
+                    <i class="fas fa-bolt text-cyan-400 text-xl mb-3"></i>
+                    <h3 class="font-bold text-base">Atendimento Pontual</h3>
+                    <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Respeitamos o seu horário com agendamento organizado e aviso prévio de deslocamento.</p>
+                </div>
+                <div class="bg-jf-deep/80 border border-white/10 p-5 rounded-2xl">
+                    <i class="fas fa-broom text-cyan-400 text-xl mb-3"></i>
+                    <h3 class="font-bold text-base">Cuidado e Limpeza</h3>
+                    <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Utilizamos bolsas coletoras próprias para lavar o ar no local sem sujar sua parede ou móveis.</p>
+                </div>
+                <div class="bg-jf-deep/80 border border-white/10 p-5 rounded-2xl">
+                    <i class="fas fa-gauge-high text-cyan-400 text-xl mb-3"></i>
+                    <h3 class="font-bold text-base">Equipamentos Digitais</h3>
+                    <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Manifold digital, bomba de vácuo e vacuômetro para garantir o rendimento máximo do aparelho.</p>
+                </div>
+                <div class="bg-jf-deep/80 border border-white/10 p-5 rounded-2xl">
+                    <i class="fas fa-credit-card text-cyan-400 text-xl mb-3"></i>
+                    <h3 class="font-bold text-base">Pagamento Facilitado</h3>
+                    <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Aceitamos PIX, cartões de crédito em até 6x e faturamento para empresas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FORMULÁRIO DE ORÇAMENTO RÁPIDO ================= -->
+    <section id="orcamento" class="py-16 px-4 max-w-4xl mx-auto">
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+            <div class="bg-gradient-to-r from-jf-navy to-jf-deep px-6 py-8 sm:px-10 text-white text-center">
+                <span class="inline-block bg-cyan-500/20 text-cyan-300 text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2">
+                    Agendamento Online • JFRIO
+                </span>
+                <h2 class="font-display font-black text-2xl sm:text-3xl">
+                    Agende sua Manutenção Agora
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
+                    Escolha o serviço, a melhor data e o turno de atendimento. Rápido e sem burocracia.
+                </p>
+            </div>
+
+            <!-- Formulário de Agendamento -->
+            <form id="booking-form" onsubmit="submitQuoteForm(event)" class="p-6 sm:p-10 space-y-5">
+                <!-- Passo 1: Serviço e Aparelho -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">1. Tipo de Serviço *</label>
+                        <select id="service-type" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm bg-white focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20">
+                            <option value="Instalação de Ar Condicionado">Instalação de Ar Condicionado</option>
+                            <option value="Remoção / Desinstalação">Remoção / Desinstalação (com recolhimento de gás)</option>
+                            <option value="Remoção + Instalação (Mudança de Local)">Remoção + Instalação (Mudança de Local)</option>
+                            <option value="Limpeza e Higienização">Limpeza e Higienização</option>
+                            <option value="Recarga de Gás Refrigerante">Recarga de Gás (Não está gelando)</option>
+                            <option value="Manutenção Corretiva">Conserto / Código de Erro</option>
+                            <option value="Correção de Vazamento de Água">Vazamento de Água / Pingando</option>
+                            <option value="Contrato PMOC Empresarial">Contrato PMOC para Empresa</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">2. Capacidade (BTUs) / Qtd</label>
+                        <select id="btu-info" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm bg-white focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20">
+                            <option value="9.000 ou 12.000 BTUs (1 aparelho)">9.000 ou 12.000 BTUs (1 aparelho)</option>
+                            <option value="18.000 ou 24.000 BTUs (1 aparelho)">18.000 ou 24.000 BTUs (1 aparelho)</option>
+                            <option value="30.000+ BTUs / Piso Teto / Cassete">30.000+ BTUs / Piso Teto / Cassete</option>
+                            <option value="2 ou mais aparelhos">2 ou mais aparelhos (Desconto pacote)</option>
+                            <option value="Não sei informar">Não sei informar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Passo 2: Data e Turno / Horário -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">3. Data Preferencial *</label>
+                        <input type="date" id="booking-date" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm bg-white focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">4. Período / Horário *</label>
+                        <select id="booking-time" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm bg-white focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20">
+                            <option value="Manhã (08:00 às 12:00)">Manhã (08:00 às 12:00)</option>
+                            <option value="Tarde (13:30 às 18:00)">Tarde (13:30 às 18:00)</option>
+                            <option value="Horário Comercial (Flexível)">Horário Comercial (Flexível)</option>
+                            <option value="Atendimento Urgente (Hoje)">Atendimento Urgente (O mais rápido possível)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Passo 3: Dados do Cliente -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">5. Seu Nome Completo *</label>
+                        <input type="text" id="client-name" required placeholder="Ex: João Silva" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">6. Seu WhatsApp / Telefone *</label>
+                        <input type="tel" id="client-phone" required placeholder="Ex: (62) 99999-9999" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">7. Endereço / Bairro para Atendimento *</label>
+                    <input type="text" id="client-location" required placeholder="Ex: Rua 10, Qd 5, Setor Bueno / Aparecida de Goiânia" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Observações do Aparelho (Opcional)</label>
+                    <textarea id="client-notes" rows="2" placeholder="Ex: Marca LG Inverter, está pingando água ou não está gelando..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-cyan-600 hover:bg-jf-navy text-white font-extrabold text-sm uppercase tracking-wider py-4 rounded-xl shadow-lg shadow-cyan-600/20 transition-all flex items-center justify-center gap-2.5">
+                    <i class="fas fa-calendar-check text-lg"></i> Confirmar Agendamento Online
+                </button>
+            </form>
+
+            <!-- Comprovante / Confirmação do Agendamento (Exibido após enviar) -->
+            <div id="booking-confirmation" class="hidden p-6 sm:p-10 text-center space-y-6">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto shadow-inner">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div>
+                    <span id="booking-protocol" class="inline-block bg-slate-100 text-slate-700 font-mono text-xs font-bold px-3 py-1 rounded-full border border-slate-200">
+                        PROTOCOLO #JF-0000
+                    </span>
+                    <h3 class="font-display font-black text-2xl text-slate-900 mt-2">
+                        Pré-Agendamento Registrado!
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-md mx-auto">
+                        Confira os detalhes da sua visita técnica abaixo e envie o comprovante pelo WhatsApp para confirmação imediata do técnico.
+                    </p>
+                </div>
+
+                <!-- Resumo do Agendamento -->
+                <div id="booking-summary-box" class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-left max-w-lg mx-auto space-y-2.5 text-xs sm:text-sm">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-lg mx-auto">
+                    <button id="send-whatsapp-confirm-btn" class="w-full sm:flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs uppercase tracking-wider py-3.5 px-5 rounded-xl shadow-lg flex items-center justify-center gap-2 transition-all">
+                        <i class="fab fa-whatsapp text-lg"></i> Enviar Comprovante no WhatsApp
+                    </button>
+                    <button onclick="resetBookingForm()" class="w-full sm:w-auto bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs uppercase tracking-wider py-3.5 px-5 rounded-xl transition-all">
+                        Novo Agendamento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PERGUNTAS FREQUENTES (FAQ) ================= -->
+    <section id="faq" class="py-12 px-4 max-w-4xl mx-auto">
+        <div class="text-center mb-8">
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900">Dúvidas Frequentes</h2>
+        </div>
+
+        <div class="space-y-3">
+            <details class="group bg-white border border-slate-200 rounded-2xl p-5 open:border-cyan-500 transition-all">
+                <summary class="flex items-center justify-between font-bold text-sm text-slate-900 cursor-pointer list-none">
+                    <span>De quanto em quanto tempo devo higienizar meu ar-condicionado?</span>
+                    <i class="fas fa-chevron-down text-cyan-600 group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                    Para uso residencial, recomendamos a higienização completa a cada <strong>6 meses</strong>. Em ambientes comerciais ou com grande circulação de pessoas, o ideal é a cada <strong>3 meses</strong>.
+                </p>
+            </details>
+
+            <details class="group bg-white border border-slate-200 rounded-2xl p-5 open:border-cyan-500 transition-all">
+                <summary class="flex items-center justify-between font-bold text-sm text-slate-900 cursor-pointer list-none">
+                    <span>O gás do ar-condicionado acaba sozinho com o tempo?</span>
+                    <i class="fas fa-chevron-down text-cyan-600 group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                    Não! O sistema de refrigeração é selado. Se o gás baixou, existe algum microvazamento nas conexões ou tubulação. A equipe da JFRIO localiza e corrige o vazamento antes de realizar a nova carga.
+                </p>
+            </details>
+
+            <details class="group bg-white border border-slate-200 rounded-2xl p-5 open:border-cyan-500 transition-all">
+                <summary class="flex items-center justify-between font-bold text-sm text-slate-900 cursor-pointer list-none">
+                    <span>Vocês atendem aparelhos com tecnologia Inverter?</span>
+                    <i class="fas fa-chevron-down text-cyan-600 group-open:rotate-180 transition-transform"></i>
+                </summary>
+                <p class="text-xs sm:text-sm text-slate-600 mt-3 leading-relaxed">
+                    Sim! Somos especialistas em sistemas Inverter (Dual Inverter, WindFree, Eco Inverter) de todas as capacidades e marcas.
+                </p>
+            </details>
+        </div>
+    </section>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer class="bg-jf-navy text-slate-300 border-t border-white/10 pt-12 pb-8 px-4 mt-10">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+            <div>
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center">
+                        <span class="font-display font-black text-xs text-jf-navy">JF</span>
+                    </div>
+                    <span class="font-display font-black text-xl text-white">JFRIO</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                    Soluções completas em climatização, instalação e manutenção preventiva de ar-condicionado residencial e comercial.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-xs uppercase tracking-wider text-white mb-3">Links Rápidos</h4>
+                <ul class="space-y-2 text-xs text-slate-400">
+                    <li><a href="#servicos" class="hover:text-cyan-400 transition-colors">Nossos Serviços</a></li>
+                    <li><a href="#diferenciais" class="hover:text-cyan-400 transition-colors">Diferenciais</a></li>
+                    <li><a href="#orcamento" class="hover:text-cyan-400 transition-colors">Pedir Orçamento</a></li>
+                    <li><a href="#faq" class="hover:text-cyan-400 transition-colors">Perguntas Frequentes</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-bold text-xs uppercase tracking-wider text-white mb-3">Contato Direto</h4>
+                <ul class="space-y-2 text-xs text-slate-400">
+                    <li><i class="fab fa-whatsapp text-cyan-400 mr-2"></i> (62) 99924-6647</li>
+                    <li><a href="https://instagram.com/jfrioar" target="_blank" class="hover:text-cyan-400 transition-colors"><i class="fab fa-instagram text-cyan-400 mr-2"></i> @jfrioar</a></li>
+                    <li><i class="fas fa-location-dot text-cyan-400 mr-2"></i> Atendimento em toda a região</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto pt-6 text-center text-[11px] text-slate-500">
+            &copy; 2026 JFRIO Ar Condicionado - Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- ================= BOTÕES FLUTUANTES (INSTAGRAM & WHATSAPP) ================= -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-center gap-3">
+        <!-- Botão Instagram -->
+        <a href="https://instagram.com/jfrioar" target="_blank" rel="noopener noreferrer" aria-label="Seguir no Instagram" class="bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 hover:opacity-90 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl transition-transform hover:scale-110 active:scale-95">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <!-- Botão WhatsApp -->
+        <button onclick="openWhatsAppDirect()" aria-label="Falar no WhatsApp" class="bg-emerald-500 hover:bg-emerald-400 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl transition-transform hover:scale-110 active:scale-95">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+        const WHATSAPP_NUMBER = "5562999246647"; // Número oficial da JFRIO
+        let lastWhatsAppMessage = "";
+
+        // Define a data mínima no calendário como hoje
+        window.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('booking-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+                dateInput.value = today;
+            }
+        });
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Seleciona o serviço clicado e rola suavemente até o formulário
+        function selectService(serviceName) {
+            resetBookingForm();
+            const selectEl = document.getElementById('service-type');
+            for (let i = 0; i < selectEl.options.length; i++) {
+                if (selectEl.options[i].value === serviceName) {
+                    selectEl.selectedIndex = i;
+                    break;
+                }
+            }
+            document.getElementById('orcamento').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Formata data YYYY-MM-DD para DD/MM/YYYY
+        function formatDateBR(dateStr) {
+            if (!dateStr) return '';
+            const [year, month, day] = dateStr.split('-');
+            return ${day}/${month}/${year};
+        }
+
+        // Processa o agendamento e exibe o comprovante na tela + opção WhatsApp
+        function submitQuoteForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const phone = document.getElementById('client-phone').value.trim();
+            const location = document.getElementById('client-location').value.trim();
+            const service = document.getElementById('service-type').value;
+            const btu = document.getElementById('btu-info').value;
+            const rawDate = document.getElementById('booking-date').value;
+            const dateFormatted = formatDateBR(rawDate);
+            const timeSlot = document.getElementById('booking-time').value;
+            const notes = document.getElementById('client-notes').value.trim();
+
+            // Gera número de protocolo único
+            const protocol = JF-${Math.floor(1000 + Math.random() * 9000)};
+
+            // Monta mensagem formatada para o WhatsApp
+            let msg = Olá, equipe *JFRIO*! Acabei de fazer um agendamento pelo site:\n\n;
+            msg += *Protocolo:* #${protocol}\n;
+            msg += *Cliente:* ${name}\n;
+            msg += *Telefone:* ${phone}\n;
+            msg += *Serviço:* ${service}\n;
+            msg += *Aparelho:* ${btu}\n;
+            msg += *Data:* ${dateFormatted}\n;
+            msg += *Período:* ${timeSlot}\n;
+            msg += *Endereço:* ${location}\n;
+            if (notes) {
+                msg += *Observações:* ${notes}\n;
+            }
+
+            lastWhatsAppMessage = msg;
+
+            // Atualiza tela de confirmação
+            document.getElementById('booking-protocol').textContent = PROTOCOLO #${protocol};
+            document.getElementById('booking-summary-box').innerHTML = `
+                <div class="flex justify-between border-b border-slate-200 pb-2">
+                    <span class="text-slate-500">Cliente:</span>
+                    <span class="font-bold text-slate-900">${name}</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-200 pb-2">
+                    <span class="text-slate-500">Serviço:</span>
+                    <span class="font-bold text-cyan-700">${service}</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-200 pb-2">
+                    <span class="text-slate-500">Data e Turno:</span>
+                    <span class="font-bold text-slate-900">${dateFormatted} • ${timeSlot}</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-200 pb-2">
+                    <span class="text-slate-500">Aparelho:</span>
+                    <span class="font-semibold text-slate-800">${btu}</span>
+                </div>
+                <div class="pt-1">
+                    <span class="text-slate-500 block">Endereço:</span>
+                    <span class="font-semibold text-slate-800">${location}</span>
+                </div>
+            `;
+
+            // Configura botão de envio ao WhatsApp
+            document.getElementById('send-whatsapp-confirm-btn').onclick = () => {
+                const url = https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lastWhatsAppMessage)};
+                window.open(url, '_blank');
+            };
+
+            // Alterna visualização do formulário para o comprovante
+            document.getElementById('booking-form').classList.add('hidden');
+            document.getElementById('booking-confirmation').classList.remove('hidden');
+            document.getElementById('orcamento').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetBookingForm() {
+            document.getElementById('booking-confirmation').classList.add('hidden');
+            document.getElementById('booking-form').classList.remove('hidden');
+        }
+
+        // Abre conversa direta no WhatsApp
+        function openWhatsAppDirect() {
+            const msg = "Olá, equipe JFRIO! Vim pelo site e gostaria de agendar uma manutenção de ar-condicionado.";
+            const url = https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)};
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
